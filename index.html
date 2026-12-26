@@ -2,7 +2,19 @@
 <html lang="en" data-theme="noir">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" id="themeColorMeta" content="#141418" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="AI Signal" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Global AI Signal Weekly — Free Reasoning, Pocket Agents &amp; Chip Drama" />
+  <meta property="og:description" content="Claude 5.6 drops — free thinking for everyone, plus interactive 3D Builds" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Global AI Signal Weekly — Free Reasoning, Pocket Agents &amp; Chip Drama" />
+  <meta name="twitter:description" content="Claude 5.6 drops — free thinking for everyone, plus interactive 3D Builds" />
+  <meta property="og:image" content="https://assets.claude.com/a39e96880e09f416deea71dc0fb832b6be3aab3a.jpg" />
+  <meta name="twitter:image" content="https://assets.claude.com/a39e96880e09f416deea71dc0fb832b6be3aab3a.jpg" />
   <title>Global AI Signal Weekly — Interactive Magazine</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -765,28 +777,51 @@
     .reveal.in-view { opacity: 1; transform: translateY(0); }
 
     @media (max-width: 820px) {
+      html, body {
+        min-height: 100dvh;
+        overflow-x: clip;
+        -webkit-text-size-adjust: 100%;
+      }
+      #snowCanvas, #confettiCanvas {
+        height: 100dvh;
+      }
       .dock-wrap {
         top: auto;
-        bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+        bottom: calc(10px + env(safe-area-inset-bottom, 0px));
         padding: 0 10px;
       }
       .dock {
         width: 100%;
-        max-width: 520px;
+        max-width: 540px;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
         gap: 6px;
         padding: 7px 10px;
-        border-radius: 22px;
-        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+        border-radius: 999px;
+        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
       }
-      .dock select, .dock-seg button, .dock-btn {
-        font-size: 11.5px;
-        padding: 7px 10px;
-        min-height: 34px;
+      .dock::-webkit-scrollbar { display: none; }
+      .dock > *, .dock-seg { flex-shrink: 0; }
+      .dock select {
+        font-size: 16px;
+        padding: 6px 26px 6px 11px;
+        min-height: 36px;
+        touch-action: manipulation;
+      }
+      .dock-seg button, .dock-btn {
+        font-size: 12px;
+        padding: 7px 11px;
+        min-height: 36px;
+        white-space: nowrap;
+        touch-action: manipulation;
       }
       .mag-header {
-        padding: 20px 18px 16px;
+        padding: calc(18px + env(safe-area-inset-top, 0px)) 18px 16px;
       }
-      .mag-header-right { font-size: 22px; }
+      .mag-header-right { font-size: 21px; }
       .cover-hero {
         grid-template-columns: 1fr !important;
         min-height: auto;
@@ -795,22 +830,22 @@
       }
       .cover-photo-bg {
         position: relative;
-        height: 250px;
+        height: 240px;
       }
       .cover-photo-bg::after {
-        background: linear-gradient(180deg, rgba(16, 16, 20, 0.1) 0%, rgba(16, 16, 20, 0.72) 100%);
+        background: linear-gradient(180deg, rgba(16, 16, 20, 0.08) 0%, rgba(16, 16, 20, 0.72) 100%);
       }
       .cover-overlay-card {
-        margin: -34px 14px 20px;
-        padding: 24px 20px;
+        margin: -34px 12px 18px;
+        padding: 22px 18px;
         border-radius: 22px;
       }
-      .cover-overlay-card h1 { font-size: 30px; }
+      .cover-overlay-card h1 { font-size: 28px; line-height: 1.12; }
       .spread-grid, .digest-cols, .back-pages, .mag-footer {
         grid-template-columns: 1fr !important;
       }
       .spread-band, .digest-band, .back-col {
-        padding: 28px 18px;
+        padding: 26px 16px;
       }
       .spread-band.flip .spread-photo { order: 1; }
       .spread-band.flip .spread-copy { order: 2; }
@@ -821,42 +856,45 @@
       .window-sill, .window-sill::after {
         border-radius: 15px;
       }
-      .spread-copy h3 { font-size: 26px; }
-      .spread-copy p { font-size: 15px; line-height: 1.68; }
+      .spread-copy h3 { font-size: 25px; }
+      .spread-copy p { font-size: 15px; line-height: 1.66; }
       [data-theme="noir"] .spread-band.alt .spread-copy {
-        padding: 4px 0 4px 16px;
+        padding: 4px 0 4px 14px;
       }
       .btn-editorial {
-        min-height: 42px;
+        min-height: 44px;
         padding: 10px 20px;
-        font-size: 13.5px;
+        font-size: 14px;
+        touch-action: manipulation;
       }
       .mini-react {
-        min-height: 40px;
-        min-width: 42px;
-        font-size: 15px;
+        min-height: 42px;
+        min-width: 44px;
+        font-size: 16px;
+        touch-action: manipulation;
       }
       .check-item, .quiz-opt {
         padding: 12px 14px;
-        font-size: 14px;
+        font-size: 14.5px;
+        touch-action: manipulation;
       }
       .back-col:first-child { border-right: none; border-bottom: 1px solid var(--border); }
       .mag-footer {
-        padding: 28px 18px calc(92px + env(safe-area-inset-bottom, 0px));
+        padding: 26px 18px calc(88px + env(safe-area-inset-bottom, 0px));
       }
       .modal-backdrop {
         align-items: flex-end;
         padding: 0;
       }
       .modal-sheet {
-        max-height: 90vh;
+        max-height: 90dvh;
         border-radius: 24px 24px 0 0;
         border-bottom: none;
       }
       .modal-body {
         padding: 20px 18px calc(28px + env(safe-area-inset-bottom, 0px));
       }
-      .modal-body h2 { font-size: 26px; }
+      .modal-body h2 { font-size: 25px; }
     }
   </style>
 </head>
@@ -922,10 +960,17 @@
       espresso: "leaves",
       pastel: "petals",
     };
+    const THEME_BAR_COLORS = {
+      noir: "#141418",
+      espresso: "#4A2511",
+      pastel: "#FDE7E9",
+    };
 
     function setTheme(theme, applyDefaultWeather = true) {
       document.documentElement.setAttribute("data-theme", theme);
       localStorage.setItem("ai_mag_theme", theme);
+      const tc = document.getElementById("themeColorMeta");
+      if (tc && THEME_BAR_COLORS[theme]) tc.setAttribute("content", THEME_BAR_COLORS[theme]);
       document.querySelectorAll("[data-set-theme]").forEach(btn => {
         btn.classList.toggle("active", btn.getAttribute("data-set-theme") === theme);
       });
@@ -1463,6 +1508,7 @@
       syncSnowLedges();
     }
     window.addEventListener("resize", resizeCanvases);
+    if (window.visualViewport) window.visualViewport.addEventListener("resize", resizeCanvases);
     resizeCanvases();
 
     function spawnFlake(x, y, burst = false) {
@@ -1778,9 +1824,9 @@
         c2: pal[1],
         rested: false,
         restLedgeId: null,
-        restOffsetX: 0,
+        restFracX: 0.5,
         restStackY: 0,
-        restSlope: 0,
+        restTiltJitter: 0,
         ignoreLedgeTicks: 0,
       };
     }
@@ -1788,34 +1834,35 @@
     function seedPageLeaves() {
       const docH = getDocHeight();
       const pages = Math.max(1, docH / Math.max(600, window.innerHeight));
-      const total = Math.max(44, Math.min(200, Math.round(pages * 24)));
+      const mScale = isMobileScreen() ? 0.65 : 1;
+      const total = Math.max(10, Math.min(54, Math.round(pages * 7 * mScale)));
       leaves = [];
       for (let i = 0; i < total; i++) {
         const y = (i / total) * docH + Math.random() * (docH / total);
         leaves.push(spawnLeaf(y));
       }
-      // Pre-settle a tasteful starter scatter of leaves on each card ledge across the whole page
+      // Pre-settle a light, calm starter accent of 1-2 leaves on each card ledge across the page
       const sy = window.scrollY;
       for (const ledge of activeLedges) {
         if (ledge.id === "header") continue;
         const r = ledge.el.getBoundingClientRect();
         if (r.width < 80) continue;
         const R = getLedgeRadius(ledge.el, r);
-        for (let k = 0; k < 3; k++) {
+        const startCount = Math.random() < 0.5 ? 1 : 2;
+        for (let k = 0; k < startCount; k++) {
           const lf = spawnLeaf(0);
-          const ox = 22 + Math.random() * Math.max(20, r.width - 44);
-          const wx = r.left + ox;
+          const frac = 0.08 + Math.random() * 0.84;
+          const wx = r.left + frac * r.width;
           const yL = roundedTopY(Math.max(r.left, wx - 4), r, R);
           const yR = roundedTopY(Math.min(r.right, wx + 4), r, R);
           lf.rested = true;
           lf.restLedgeId = ledge.id;
-          lf.restOffsetX = ox;
-          lf.restStackY = 2.5 + Math.random() * 3.5;
-          lf.restSlope = Math.atan2(yR - yL, 8) + (Math.random() - 0.5) * 0.28;
-          lf.restTimer = 900 + Math.random() * 900;
+          lf.restFracX = frac;
+          lf.restStackY = 2.2 + Math.random() * 2.8;
+          lf.restTiltJitter = (Math.random() - 0.5) * 0.28;
           lf.x = wx;
           lf.y = roundedTopY(wx, r, R) + sy - lf.restStackY;
-          lf.rot = lf.restSlope;
+          lf.rot = Math.atan2(yR - yL, 8) + lf.restTiltJitter;
           leaves.push(lf);
         }
       }
@@ -1900,9 +1947,9 @@
         alpha: 0.72 + Math.random() * 0.24,
         rested: false,
         restLedgeId: null,
-        restOffsetX: 0,
+        restFracX: 0.5,
         restStackY: 0,
-        restSlope: 0,
+        restTiltJitter: 0,
         ignoreLedgeTicks: 0,
       };
     }
@@ -1910,34 +1957,34 @@
     function seedPagePetals() {
       const docH = getDocHeight();
       const pages = Math.max(1, docH / Math.max(600, window.innerHeight));
-      const total = Math.max(54, Math.min(240, Math.round(pages * 28)));
+      const mScale = isMobileScreen() ? 0.65 : 1;
+      const total = Math.max(18, Math.min(96, Math.round(pages * 12 * mScale)));
       petals = [];
       for (let i = 0; i < total; i++) {
         const y = (i / total) * docH + Math.random() * (docH / total);
         petals.push(spawnPetal(y));
       }
-      // Pre-settle a delicate dusting of sakura petals on each card ledge across the whole page
+      // Pre-settle a delicate dusting of 2-3 sakura petals on each card ledge across the whole page
       const sy = window.scrollY;
       for (const ledge of activeLedges) {
         if (ledge.id === "header") continue;
         const r = ledge.el.getBoundingClientRect();
         if (r.width < 80) continue;
         const R = getLedgeRadius(ledge.el, r);
-        for (let k = 0; k < 4; k++) {
+        for (let k = 0; k < 3; k++) {
           const pt = spawnPetal(0);
-          const ox = 18 + Math.random() * Math.max(20, r.width - 36);
-          const wx = r.left + ox;
+          const frac = 0.08 + Math.random() * 0.84;
+          const wx = r.left + frac * r.width;
           const yL = roundedTopY(Math.max(r.left, wx - 4), r, R);
           const yR = roundedTopY(Math.min(r.right, wx + 4), r, R);
           pt.rested = true;
           pt.restLedgeId = ledge.id;
-          pt.restOffsetX = ox;
-          pt.restStackY = 2.0 + Math.random() * 2.8;
-          pt.restSlope = Math.atan2(yR - yL, 8) + (Math.random() - 0.5) * 0.3;
-          pt.restTimer = 900 + Math.random() * 900;
+          pt.restFracX = frac;
+          pt.restStackY = 2.0 + Math.random() * 2.4;
+          pt.restTiltJitter = (Math.random() - 0.5) * 0.3;
           pt.x = wx;
           pt.y = roundedTopY(wx, r, R) + sy - pt.restStackY;
-          pt.rot = pt.restSlope;
+          pt.rot = Math.atan2(yR - yL, 8) + pt.restTiltJitter;
           petals.push(pt);
         }
       }
@@ -2277,15 +2324,17 @@
 
     const isMobileScreen = () => window.innerWidth <= 820;
 
-    function handlePointerInteract(cx, cy) {
+    function handlePointerInteract(cx, cy, isTouch = false) {
       pointer.vx = Math.max(-22, Math.min(22, cx - pointer.x));
       pointer.vy = Math.max(-22, Math.min(22, cy - pointer.y));
       pointer.x = cx; pointer.y = cy; pointer.active = true;
       const sy = window.scrollY;
       const pointerPageY = pointer.y + sy;
-      brushLedgesAtPointer();
+      // On mobile touch, vertical drag is normal page scrolling — only intentional horizontal swipes sweep petals/leaves/ornaments!
+      const isVerticalTouchScroll = isTouch && Math.abs(pointer.vy) > Math.abs(pointer.vx) * 1.15;
+      if (!isVerticalTouchScroll) brushLedgesAtPointer();
       if (weatherMode === "snow") {
-        knockHolidayObjectsAtPointer(pointer.x, pointerPageY, pointer.vx, pointer.vy);
+        if (!isVerticalTouchScroll) knockHolidayObjectsAtPointer(pointer.x, pointerPageY, pointer.vx, pointer.vy);
       } else if (weatherMode === "downpour") {
         for (let i = rivulets.length - 1; i >= 0; i--) {
           const rv = rivulets[i];
@@ -2299,7 +2348,7 @@
         }
       } else if (weatherMode === "leaves") {
         const speed = Math.hypot(pointer.vx, pointer.vy);
-        if (speed > 1.2) {
+        if (!isVerticalTouchScroll && speed > (isTouch ? 3.5 : 1.2)) {
           for (let i = leaves.length - 1; i >= 0; i--) {
             const lf = leaves[i];
             const d = Math.hypot(lf.x - pointer.x, lf.y - pointerPageY);
@@ -2316,7 +2365,7 @@
         }
       } else if (weatherMode === "petals") {
         const speed = Math.hypot(pointer.vx, pointer.vy);
-        if (speed > 1.2) {
+        if (!isVerticalTouchScroll && speed > (isTouch ? 3.5 : 1.2)) {
           for (let i = petals.length - 1; i >= 0; i--) {
             const pt = petals[i];
             const d = Math.hypot(pt.x - pointer.x, pt.y - pointerPageY);
@@ -2334,7 +2383,7 @@
       }
     }
 
-    window.addEventListener("pointermove", (e) => handlePointerInteract(e.clientX, e.clientY), { passive: true });
+    window.addEventListener("pointermove", (e) => handlePointerInteract(e.clientX, e.clientY, e.pointerType === "touch"), { passive: true });
     window.addEventListener("touchstart", (e) => {
       if (e.touches && e.touches[0]) {
         pointer.x = e.touches[0].clientX;
@@ -2343,7 +2392,7 @@
       }
     }, { passive: true });
     window.addEventListener("touchmove", (e) => {
-      if (e.touches && e.touches[0]) handlePointerInteract(e.touches[0].clientX, e.touches[0].clientY);
+      if (e.touches && e.touches[0]) handlePointerInteract(e.touches[0].clientX, e.touches[0].clientY, true);
     }, { passive: true });
     window.addEventListener("touchend", () => { pointer.active = false; }, { passive: true });
     window.addEventListener("pointerleave", () => { pointer.active = false; });
@@ -2873,7 +2922,8 @@
     function renderHolidayMiniature(ctx, obj, sx, sy, phase) {
       ctx.save();
       ctx.translate(sx, sy);
-      if (obj.scaleAnim < 0.99) ctx.scale(obj.scaleAnim, obj.scaleAnim);
+      const sc = obj.scaleAnim * (isMobileScreen() ? 0.84 : 1);
+      if (sc < 0.99) ctx.scale(sc, sc);
       if (Math.abs(obj.rot) > 0.002) {
         // Rotate around the miniature's center of mass so tumbling looks completely natural!
         ctx.translate(0, -obj.radius);
@@ -3099,12 +3149,14 @@
       const cardLedges = [];
       const visibleRects = [];
       const visibleCardRects = [];
+      const rectById = new Map();
       for (const ledge of activeLedges) {
         const rect = ledge.el.getBoundingClientRect();
         if (rect.width <= 40) continue;
         const R = getLedgeRadius(ledge.el, rect);
         const item = { ledge, rect, R };
         allLedges.push(item);
+        rectById.set(ledge.id, item);
         if (ledge.id !== "header") cardLedges.push(item);
         if (rect.top > -80 && rect.top < h + 80) {
           visibleRects.push(item);
@@ -3739,24 +3791,30 @@
           }
         }
       } else if (weatherMode === "leaves") {
-        // Endless Page-Anchored Maple & Oak Autumn Leaves — fall smoothly & accumulate peacefully on ledges with ZERO jumping/flickering!
+        // Endless Page-Anchored Maple & Oak Autumn Leaves — calm, airy fall & rock-solid ledge anchoring!
         if (!leavesInited) seedPageLeaves();
         const pages = Math.max(1, docH / Math.max(600, h));
-        const targetAirborneLeaves = Math.max(38, Math.min(170, Math.round(pages * 22)));
+        const mScale = isMobileScreen() ? 0.65 : 1;
+        const targetAirborneLeaves = Math.max(10, Math.min(54, Math.round(pages * 7 * mScale)));
         let airborneLeaves = 0;
 
         for (let i = leaves.length - 1; i >= 0; i--) {
           const lf = leaves[i];
+          let screenY;
           if (lf.rested && lf.restLedgeId) {
-            const ledge = ledgeById.get(lf.restLedgeId);
-            if (!ledge) {
+            const snap = rectById.get(lf.restLedgeId);
+            if (!snap) {
               lf.rested = false; lf.restLedgeId = null;
+              screenY = lf.y - scrollY;
             } else {
-              const r = ledge.el.getBoundingClientRect();
-              const R = getLedgeRadius(ledge.el, r);
-              lf.x = r.left + lf.restOffsetX;
-              lf.y = roundedTopY(Math.max(r.left, Math.min(r.right, lf.x)), r, R) + scrollY - lf.restStackY;
-              lf.rot = lf.restSlope;
+              const r = snap.rect, R = snap.R;
+              lf.x = r.left + Math.max(0.04, Math.min(0.96, lf.restFracX)) * r.width;
+              const clampedX = Math.max(r.left, Math.min(r.right, lf.x));
+              const yL = roundedTopY(Math.max(r.left, clampedX - 4), r, R);
+              const yR = roundedTopY(Math.min(r.right, clampedX + 4), r, R);
+              screenY = roundedTopY(clampedX, r, R) - lf.restStackY;
+              lf.y = screenY + scrollY;
+              lf.rot = Math.atan2(yR - yL, 8) + lf.restTiltJitter;
             }
           } else {
             airborneLeaves++;
@@ -3775,23 +3833,21 @@
                 if (lf.x >= r.left + 10 && lf.x <= r.right - 10) {
                   const surfPageY = roundedTopY(lf.x, r, R) + scrollY;
                   if (prevY <= surfPageY + 2 && lf.y >= surfPageY - 2) {
+                    const frac = (lf.x - r.left) / Math.max(1, r.width);
                     let nearby = 0;
                     let onLedge = 0;
                     for (const other of leaves) {
                       if (other !== lf && other.rested && other.restLedgeId === al.ledge.id) {
                         onLedge++;
-                        if (Math.abs(other.restOffsetX - (lf.x - r.left)) < 20) nearby++;
+                        if (Math.abs(other.restFracX - frac) * r.width < 20) nearby++;
                       }
                     }
-                    // Accumulate peacefully up to 4 layers deep & 42 leaves per card ledge; full spots let new leaves drift smoothly past!
-                    if (nearby < 4 && onLedge < 42) {
-                      const yL = roundedTopY(Math.max(r.left, lf.x - 4), r, R);
-                      const yR = roundedTopY(Math.min(r.right, lf.x + 4), r, R);
+                    if (nearby < 2 && onLedge < 14) {
                       lf.rested = true;
                       lf.restLedgeId = al.ledge.id;
-                      lf.restOffsetX = lf.x - r.left;
-                      lf.restStackY = 2.2 + nearby * 3.4 + Math.random() * 1.5;
-                      lf.restSlope = Math.atan2(yR - yL, 8) + (Math.random() - 0.5) * 0.28;
+                      lf.restFracX = Math.max(0.04, Math.min(0.96, frac));
+                      lf.restStackY = 2.2 + nearby * 3.2 + Math.random() * 1.4;
+                      lf.restTiltJitter = (Math.random() - 0.5) * 0.28;
                       lf.vx = 0; lf.vy = 0; lf.vrot = 0;
                       airborneLeaves--;
                       break;
@@ -3801,44 +3857,46 @@
               }
             }
             if (lf.y > docH + 28) {
-              if (airborneLeaves > targetAirborneLeaves + 18) { leaves.splice(i, 1); airborneLeaves--; continue; }
+              if (airborneLeaves > targetAirborneLeaves + 8) { leaves.splice(i, 1); airborneLeaves--; continue; }
               lf.y = -28 - Math.random() * 40; lf.x = Math.random() * w; lf.vy = 0.5 + Math.random() * 0.55;
             }
             if (lf.x > w + 28) lf.x = -28;
             if (lf.x < -28) lf.x = w + 28;
+            screenY = lf.y - scrollY;
           }
-          const screenY = lf.y - scrollY;
           if (screenY > -45 && screenY < h + 45) {
             drawRealisticLeaf(sctx, lf, screenY);
           }
         }
-        // Replenish airborne leaves continuously so autumn foliage NEVER stops falling!
-        let spawnedLeaves = 0;
-        while (airborneLeaves < targetAirborneLeaves && spawnedLeaves < 4) {
+        if (airborneLeaves < targetAirborneLeaves) {
           const spawnY = Math.random() < 0.65 ? Math.max(-28, scrollY - 28 - Math.random() * 70) : (-28 - Math.random() * 60);
           leaves.push(spawnLeaf(spawnY));
-          airborneLeaves++;
-          spawnedLeaves++;
         }
       } else if (weatherMode === "petals") {
-        // Endless Page-Anchored Cherry-Blossom Petals — fall smoothly & accumulate peacefully on ledges with ZERO jumping/flickering!
+        // Endless Page-Anchored Cherry-Blossom Petals — locked tightly to unified ledge rects during scroll!
         if (!petalsInited) seedPagePetals();
         const pages = Math.max(1, docH / Math.max(600, h));
-        const targetAirbornePetals = Math.max(46, Math.min(200, Math.round(pages * 26)));
+        const mScale = isMobileScreen() ? 0.65 : 1;
+        const targetAirbornePetals = Math.max(16, Math.min(96, Math.round(pages * 12 * mScale)));
         let airbornePetals = 0;
 
         for (let i = petals.length - 1; i >= 0; i--) {
           const pt = petals[i];
+          let screenY;
           if (pt.rested && pt.restLedgeId) {
-            const ledge = ledgeById.get(pt.restLedgeId);
-            if (!ledge) {
+            const snap = rectById.get(pt.restLedgeId);
+            if (!snap) {
               pt.rested = false; pt.restLedgeId = null;
+              screenY = pt.y - scrollY;
             } else {
-              const r = ledge.el.getBoundingClientRect();
-              const R = getLedgeRadius(ledge.el, r);
-              pt.x = r.left + pt.restOffsetX;
-              pt.y = roundedTopY(Math.max(r.left, Math.min(r.right, pt.x)), r, R) + scrollY - pt.restStackY;
-              pt.rot = pt.restSlope;
+              const r = snap.rect, R = snap.R;
+              pt.x = r.left + Math.max(0.04, Math.min(0.96, pt.restFracX)) * r.width;
+              const clampedX = Math.max(r.left, Math.min(r.right, pt.x));
+              const yL = roundedTopY(Math.max(r.left, clampedX - 4), r, R);
+              const yR = roundedTopY(Math.min(r.right, clampedX + 4), r, R);
+              screenY = roundedTopY(clampedX, r, R) - pt.restStackY;
+              pt.y = screenY + scrollY;
+              pt.rot = Math.atan2(yR - yL, 8) + pt.restTiltJitter;
             }
           } else {
             airbornePetals++;
@@ -3856,23 +3914,21 @@
                 if (pt.x >= r.left + 8 && pt.x <= r.right - 8) {
                   const surfPageY = roundedTopY(pt.x, r, R) + scrollY;
                   if (prevY <= surfPageY + 2 && pt.y >= surfPageY - 2) {
+                    const frac = (pt.x - r.left) / Math.max(1, r.width);
                     let nearby = 0;
                     let onLedge = 0;
                     for (const other of petals) {
                       if (other !== pt && other.rested && other.restLedgeId === al.ledge.id) {
                         onLedge++;
-                        if (Math.abs(other.restOffsetX - (pt.x - r.left)) < 15) nearby++;
+                        if (Math.abs(other.restFracX - frac) * r.width < 16) nearby++;
                       }
                     }
-                    // Accumulate peacefully up to 4 layers deep & 50 petals per card ledge; full spots let new petals drift smoothly past!
-                    if (nearby < 4 && onLedge < 50) {
-                      const yL = roundedTopY(Math.max(r.left, pt.x - 4), r, R);
-                      const yR = roundedTopY(Math.min(r.right, pt.x + 4), r, R);
+                    if (nearby < 2 && onLedge < 22) {
                       pt.rested = true;
                       pt.restLedgeId = al.ledge.id;
-                      pt.restOffsetX = pt.x - r.left;
-                      pt.restStackY = 2.0 + nearby * 2.5 + Math.random() * 1.2;
-                      pt.restSlope = Math.atan2(yR - yL, 8) + (Math.random() - 0.5) * 0.3;
+                      pt.restFracX = Math.max(0.04, Math.min(0.96, frac));
+                      pt.restStackY = 2.0 + nearby * 2.4 + Math.random() * 1.2;
+                      pt.restTiltJitter = (Math.random() - 0.5) * 0.3;
                       pt.vx = 0; pt.vy = 0; pt.vrot = 0;
                       airbornePetals--;
                       break;
@@ -3882,24 +3938,20 @@
               }
             }
             if (pt.y > docH + 20) {
-              if (airbornePetals > targetAirbornePetals + 22) { petals.splice(i, 1); airbornePetals--; continue; }
+              if (airbornePetals > targetAirbornePetals + 12) { petals.splice(i, 1); airbornePetals--; continue; }
               pt.y = -20 - Math.random() * 40; pt.x = Math.random() * w; pt.vy = 0.45 + Math.random() * 0.5;
             }
             if (pt.x > w + 24) pt.x = -20;
             if (pt.x < -24) pt.x = w + 20;
+            screenY = pt.y - scrollY;
           }
-          const screenY = pt.y - scrollY;
           if (screenY > -35 && screenY < h + 35) {
             drawSakuraPetal(sctx, pt, screenY);
           }
         }
-        // Replenish airborne petals continuously so cherry blossoms NEVER stop falling!
-        let spawnedPetals = 0;
-        while (airbornePetals < targetAirbornePetals && spawnedPetals < 4) {
+        if (airbornePetals < targetAirbornePetals) {
           const spawnY = Math.random() < 0.65 ? Math.max(-20, scrollY - 20 - Math.random() * 70) : (-20 - Math.random() * 60);
           petals.push(spawnPetal(spawnY));
-          airbornePetals++;
-          spawnedPetals++;
         }
       }
       if (clipped) sctx.restore();
